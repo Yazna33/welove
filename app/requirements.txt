@@ -1,0 +1,2 @@
+flask==3.0.3
+upstash-redis==1.1.0
