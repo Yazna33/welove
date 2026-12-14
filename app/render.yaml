@@ -1,0 +1,19 @@
+# render.yaml
+services:
+  - type: web
+    name: crow-panel
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120"
+    envVars:
+      - key: PANEL_PASSWORD
+        value: bb123
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PANEL_URL
+        sync: false
+    disk:
+      name: panel-data
+      mountPath: /var/data
+      sizeGB: 1
